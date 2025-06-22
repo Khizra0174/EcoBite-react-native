@@ -1,12 +1,49 @@
 
-import { Text, TouchableOpacity, View } from "react-native";
+import { ImageBackground } from "expo-image";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function OrderAcceptance({navigation}:{navigation:any}){
-    const totalAmount = 10;{/*route.params*/}
    return(
-     <View>
-        <Text>Order Completed</Text>
-        <TouchableOpacity onPress={()=>navigation.navigate("OrderSummary")}><Text>Move to Order Summary</Text></TouchableOpacity>
-    </View>
+    <ImageBackground style={styles.backGroundImageContainer} source={require('../../assets/images/blurBackground2.jpg')}>
+        <View>
+            <Image source={require('../../assets/images/orderAccepted1.gif')} style={styles.imageContainer}/>
+            <View style={styles.textStyle}>
+                <Text style={styles.title}>Your Order has been accepted</Text>
+                <Text style={styles.subText}>Your items has been placed and is on it's way to being processed</Text>
+            </View>
+            <TouchableOpacity onPress={()=>navigation.navigate("OrderSummary")}><Text>Move to Order Summary</Text></TouchableOpacity>
+            <TouchableOpacity><Text>Go Back Home</Text></TouchableOpacity>
+        </View>
+    </ImageBackground>
    );
 }
+
+const styles=StyleSheet.create({
+    backGroundImageContainer:{
+        flex:1,
+        paddingVertical:30,
+        width: '100%',
+        height: '100%',
+    },
+    imageContainer:{
+        height:200,
+        width:"100%",
+        marginBottom:24
+    },
+    textStyle:{
+        padding:30
+    },
+    title:{
+        fontWeight:'500',
+        fontSize:24,
+        textAlign:'center',
+        paddingBottom:15
+    },
+    subText:{
+        fontSize:14,
+        textAlign:'center',
+        paddingBottom:25,
+        paddingHorizontal:20,
+        color:'#7C7C7C'
+    }
+})
