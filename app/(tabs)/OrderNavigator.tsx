@@ -10,10 +10,10 @@ const Stack = createNativeStackNavigator();
 export default function OrderNavigator(){
   return(
     <Stack.Navigator initialRouteName='Cart'>
-    <Stack.Screen name="Cart" component={Cart}/>
+    <Stack.Screen name="Cart" component={Cart} options={{headerShown:false}}/>
     <Stack.Screen name="Checkout" component={Checkout}/>
     <Stack.Screen name="OrderAcceptance" component={OrderAcceptance}/>
-    <Stack.Screen name="OrderSummary" component={OrderSummary}/>
+    <Stack.Screen name="OrderSummary" component={OrderSummary} options={{title:"Order Summary"}}/>
   </Stack.Navigator>
   );
 }
