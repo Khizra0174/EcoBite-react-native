@@ -2,7 +2,7 @@
 import { ImageBackground } from "expo-image";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-export default function OrderAcceptance({navigation}:{navigation:any}){
+export default function OrderAcceptance({navigation,route}:{navigation:any,route:any}){
    return(
     <ImageBackground style={styles.backGroundImageContainer} source={require('../../assets/images/blurBackground2.jpg')}>
         <View>
@@ -11,7 +11,8 @@ export default function OrderAcceptance({navigation}:{navigation:any}){
                 <Text style={styles.title}>Your Order has been accepted</Text>
                 <Text style={styles.subText}>Your items has been placed and is on it's way to being processed</Text>
             </View>
-            <TouchableOpacity onPress={()=>navigation.navigate("OrderSummary")} style={styles.orderSummaryBtn}>
+            <TouchableOpacity onPress={()=>navigation.navigate("OrderSummary",{
+                cartItems:route.params.cartItems,totalAmount:route.params.totalAmount})} style={styles.orderSummaryBtn}>
                 <Text style={styles.orderSummaryText}>Order Summary</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={()=>navigation.navigate("index")} style={styles.homeScreenBtn}>

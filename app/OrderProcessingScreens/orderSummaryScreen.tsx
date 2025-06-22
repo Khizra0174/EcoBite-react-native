@@ -1,6 +1,7 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-export default function OrderSummary({navigation}:{navigation:any}){
+export default function OrderSummary({navigation,route}:{navigation:any,route:any}){
+    const {cartItems, totalAmount} = route.params;
    return(
      <View style={styles.container}>
         <View style={[styles.ThankYouNote,styles.row]}>
