@@ -118,7 +118,10 @@ export default function Cart({navigation}:{navigation:any}) {
         total={Number(calculatedTotalAmount)}
         onPlaceOrder={() => {
           setShowCheckOut(false);
-          navigation.navigate('OrderAcceptance');
+          navigation.navigate('OrderAcceptance',{
+          cartItems,
+          totalAmount: Number(calculatedTotalAmount),
+          });
         }}
       />
     </View>
