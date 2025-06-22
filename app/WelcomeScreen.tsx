@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     color:'white'
   },
   buttonStyle:{
-    backgroundColor:'green',
+    backgroundColor:'#53B175',
     padding:15,
     alignItems:'center',
     borderColor:'green',
