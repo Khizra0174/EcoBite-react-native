@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 
-export default function HomeScreen({ navigation } : {navigation:any}){
+export default function HomeScreen({ navigation }:{navigation:any}){
   return (
     <View style={styles.container}>
       <Text>Index</Text>
