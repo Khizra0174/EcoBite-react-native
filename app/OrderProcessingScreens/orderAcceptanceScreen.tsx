@@ -14,7 +14,9 @@ export default function OrderAcceptance({navigation}:{navigation:any}){
             <TouchableOpacity onPress={()=>navigation.navigate("OrderSummary")} style={styles.orderSummaryBtn}>
                 <Text style={styles.orderSummaryText}>Order Summary</Text>
             </TouchableOpacity>
-            <TouchableOpacity><Text>Go Back Home</Text></TouchableOpacity>
+            <TouchableOpacity onPress={()=>navigation.navigate("index")} style={styles.homeScreenBtn}>
+                <Text style={styles.homeScreenBtnText}>Go Back Home</Text>
+            </TouchableOpacity>
         </View>
     </ImageBackground>
    );
@@ -28,9 +30,9 @@ const styles=StyleSheet.create({
         height: '100%',
     },
     imageContainer:{
-        height:200,
+        height:220,
         width:"100%",
-        marginBottom:24
+        marginVertical:18,
     },
     textStyle:{
         padding:30
@@ -45,10 +47,11 @@ const styles=StyleSheet.create({
         fontSize:14,
         textAlign:'center',
         paddingHorizontal:20,
-        color:'#7C7C7C'
+        color:'#7C7C7C',
+        marginBottom:5
     },
     orderSummaryBtn: {
-        marginTop: 20,
+        marginTop: 25,
         backgroundColor: '#53B175',
         paddingVertical: 15,
         borderRadius: 20,
@@ -60,4 +63,15 @@ const styles=StyleSheet.create({
         fontSize: 16, 
         fontWeight: 'bold' 
     },
+    homeScreenBtn:{
+        marginTop: 10,
+        paddingVertical: 15,
+        borderRadius: 20,
+        alignItems: 'center',
+        marginHorizontal:"5%"
+    },
+    homeScreenBtnText:{
+        fontWeight:'500',
+        fontSize:16
+    }
 })
