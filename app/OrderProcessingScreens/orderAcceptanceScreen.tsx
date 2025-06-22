@@ -11,7 +11,9 @@ export default function OrderAcceptance({navigation}:{navigation:any}){
                 <Text style={styles.title}>Your Order has been accepted</Text>
                 <Text style={styles.subText}>Your items has been placed and is on it's way to being processed</Text>
             </View>
-            <TouchableOpacity onPress={()=>navigation.navigate("OrderSummary")}><Text>Move to Order Summary</Text></TouchableOpacity>
+            <TouchableOpacity onPress={()=>navigation.navigate("OrderSummary")} style={styles.orderSummaryBtn}>
+                <Text style={styles.orderSummaryText}>Order Summary</Text>
+            </TouchableOpacity>
             <TouchableOpacity><Text>Go Back Home</Text></TouchableOpacity>
         </View>
     </ImageBackground>
@@ -42,8 +44,20 @@ const styles=StyleSheet.create({
     subText:{
         fontSize:14,
         textAlign:'center',
-        paddingBottom:25,
         paddingHorizontal:20,
         color:'#7C7C7C'
-    }
+    },
+    orderSummaryBtn: {
+        marginTop: 20,
+        backgroundColor: '#53B175',
+        paddingVertical: 15,
+        borderRadius: 20,
+        alignItems: 'center',
+        marginHorizontal:"5%"
+    },
+    orderSummaryText: { 
+        color: 'white', 
+        fontSize: 16, 
+        fontWeight: 'bold' 
+    },
 })
