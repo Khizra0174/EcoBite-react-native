@@ -22,8 +22,8 @@ export default function CheckoutModal({
       onSwipeComplete={onClose}
       style={styles.modal}
     >
-      <View style={styles.modalContent}>
-        <View style={styles.header}>
+      <View style={styles.modalContainer}>
+        <View style={styles.headerContainer}>
           <Text style={styles.title}>Checkout</Text>
           <TouchableOpacity onPress={onClose}>
             <MaterialIcons name="close" size={24} color="black" />
@@ -64,7 +64,7 @@ export default function CheckoutModal({
 
 const styles = StyleSheet.create({
   modal: { justifyContent: 'flex-end', margin: 0 },
-  modalContent: {
+  modalContainer: {
     backgroundColor: 'white',
     borderTopLeftRadius: 25,
     borderTopRightRadius: 25,
@@ -72,24 +72,41 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     paddingBottom: 30,
   },
-  header: {
+  headerContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 25,
   },
-  title: { fontSize: 22, fontWeight: '700' },
+  title: { 
+    fontSize: 22, 
+    fontWeight: '700' 
+  },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingVertical: 15,
     borderBottomWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: '#E2E2E2',
   },
-  label: { fontSize: 16, color: '#7C7C7C' },
-  value: { fontSize: 16, fontWeight: '600' },
-  termsText: { marginTop: 20, textAlign: 'center', color: '#7C7C7C' },
-  bold: { color: 'black', fontWeight: 'bold' },
+  label: { 
+    fontSize: 16, 
+    color: '#7C7C7C' 
+  },
+  value: { 
+    fontSize: 16, 
+    fontWeight: '600' 
+  },
+  termsText: { 
+    marginTop: 20, 
+    textAlign:'left',
+    fontSize:14, 
+    color: '#7C7C7C' 
+  },
+  bold: { 
+    color: 'black', 
+    fontWeight: 'bold' 
+  },
   placeOrderBtn: {
     marginTop: 25,
     backgroundColor: '#53B175',
@@ -97,5 +114,9 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
   },
-  placeOrderText: { color: 'white', fontSize: 16, fontWeight: 'bold' },
+  placeOrderText: { 
+    color: 'white', 
+    fontSize: 16, 
+    fontWeight: 'bold' 
+  },
 });

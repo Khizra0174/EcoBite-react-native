@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import CheckoutModal from '../Components/CheckoutModel';
 
 type CartItemTypes = {
   id:string,
@@ -26,18 +27,21 @@ const initialcartItems: CartItemTypes[]= [
 
 export default function Cart({navigation}:{navigation:any}) {
   const [cartItems,setCartItems] = useState(initialcartItems);
+  const [showCheckout,setShowCheckOut] = useState(false);
   
   //remove items from cart
   const removeItem= (id:String)=>{
     setCartItems(items=>items.filter(item=>item.id!==id));
   }
 
+  //Increases quantity of an item whose plus icon is pressed
   const increaseQuantity = (id:String)=>{
     setCartItems(items=>items.map((item)=>(
       item.id === id?{...item,quantity:item.quantity+1}:item
     )))
   }
 
+  //Decrease quantity of an item whose minus icon is pressed
   const decreaseQuantity=(id:String)=>{
     setCartItems(items=>items.map((item)=>(
       item.id===id?{...item,quantity:item.quantity-1}:item
@@ -46,6 +50,7 @@ export default function Cart({navigation}:{navigation:any}) {
 
   const calculatedTotalAmount=cartItems.reduce((sum,item)=>sum+(item.quantity*item.unitPrice),0).toFixed(2);
 
+  //Function to render each item in FlatList
   const renderItem = ({item}:{item:CartItemTypes})=>{
     return(
       <View style={styles.cartItemContainer}>
@@ -85,6 +90,8 @@ export default function Cart({navigation}:{navigation:any}) {
     </View>
     );
   }
+
+
   return (
     <View style={styles.container}>
       <View style={styles.pageHeading}>
@@ -99,13 +106,23 @@ export default function Cart({navigation}:{navigation:any}) {
       />
       <View style={styles.buttonContainer}>
         <TouchableOpacity
-                  onPress={() => navigation.navigate("Checkout",{total:Number(calculatedTotalAmount)})} style={styles.buttonStyle}>
+                  onPress={()=>setShowCheckOut(true)} style={styles.buttonStyle}>
                     <Text>{' '.repeat(calculatedTotalAmount.toString().length)}</Text>
                     <Text style={styles.buttonText}>Go to Checkout</Text>
                     <Text style={{color:'white',fontSize:13,backgroundColor:'#489E67',padding:3}}>${calculatedTotalAmount}</Text>
         </TouchableOpacity>
       </View>
+      <CheckoutModal
+        isVisible={showCheckout}
+        onClose={() => setShowCheckOut(false)}
+        total={Number(calculatedTotalAmount)}
+        onPlaceOrder={() => {
+          setShowCheckOut(false);
+          navigation.navigate('OrderAcceptance');
+        }}
+      />
     </View>
+    
   );
 }
 const styles = StyleSheet.create({
