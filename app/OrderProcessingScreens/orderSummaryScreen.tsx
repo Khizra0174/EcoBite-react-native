@@ -53,7 +53,7 @@ export default function OrderSummary({navigation,route}:{navigation:any,route:an
         <Text style={{fontWeight:'bold',fontSize:15}}>Total Amount: </Text>
         <Text style={{fontWeight:'bold',fontSize:15}}>${totalAmount}</Text>
         </View>
-        <TouchableOpacity onPress={()=>navigation.navigate("index")} style={styles.homeScreenBtn}>
+        <TouchableOpacity onPress={()=>navigation.navigate("homepage")} style={styles.homeScreenBtn}>
             <Text style={styles.homeScreenBtnText}>Continue Shopping</Text>
         </TouchableOpacity>
     </View>

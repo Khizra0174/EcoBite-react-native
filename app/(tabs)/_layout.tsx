@@ -26,25 +26,27 @@ export default function TabLayout() {
         }),
       }}>
       <Tabs.Screen
-        name="index"
+        name="homepage"
         options={{
           title: 'Home',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
         }}
       />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
+     
       <Tabs.Screen
         name="OrderNavigator"
         options={{
           title: 'Cart',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="cart.fill" color={color} />,
         }}
+        listeners={({ navigation }) => ({
+            tabPress: (e) => {
+            // Prevent default tab behavior
+            e.preventDefault();
+            // Reset the stack to Cart screen
+            navigation.navigate('OrderNavigator', {screen: 'Cart'});
+          },
+        })}
       />
       <Tabs.Screen
         name="favourite"
@@ -60,6 +62,14 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="person.fill" color={color} />,
         }}
       />
+      <Tabs.Screen
+        name="ProfileScreen"
+        options={{
+          title: 'Profile',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="person.fill" color={color} />,
+        }}
+      />
+  
     </Tabs>
   );
 }

@@ -1,6 +1,8 @@
+import { useRouter } from 'expo-router';
 import { Image, ImageBackground, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function WelcomeScreen({ navigation } : {navigation:any}){
+  const router = useRouter();
   return (
     <ImageBackground style={styles.backGroundImageContainer} source={require('../assets/images/backimage.jpg')}  resizeMode="cover">
       <View style={styles.overLayContainer}>
@@ -11,7 +13,7 @@ export default function WelcomeScreen({ navigation } : {navigation:any}){
         
         <Text style={styles.textContainer}>Get your Grocery in as fast as in one hour</Text>
         <TouchableOpacity
-          onPress={() => navigation.navigate("(tabs)")} style={styles.buttonStyle}>
+          onPress={() => router.push('authentication')} style={styles.buttonStyle}>
             <Text style={styles.buttonText}>Get Started</Text>
         </TouchableOpacity>
       </View>
@@ -40,9 +42,9 @@ const styles = StyleSheet.create({
     paddingBottom:"5%"
   },
   logoImageContainer:{
-    width:60,
-    height:60,
-    marginBottom:10
+    width: 50,
+    height: 50,
+    marginBottom: 10
   },
   headingContainer:{
     fontSize:40,

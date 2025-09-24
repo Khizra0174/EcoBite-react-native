@@ -15,7 +15,7 @@ export default function OrderAcceptance({navigation,route}:{navigation:any,route
                 cartItems:route.params.cartItems,totalAmount:route.params.totalAmount})} style={styles.orderSummaryBtn}>
                 <Text style={styles.orderSummaryText}>Order Summary</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={()=>navigation.navigate("index")} style={styles.homeScreenBtn}>
+            <TouchableOpacity onPress={()=>navigation.navigate("homepage")} style={styles.homeScreenBtn}>
                 <Text style={styles.homeScreenBtnText}>Go Back Home</Text>
             </TouchableOpacity>
         </View>
